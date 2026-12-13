@@ -1,0 +1,203 @@
+@use "sass:math";
+@use "sass:map";
+@use "sass:list";
+@use "../abstracts/variables" as vars;
+@use "functions" as fn;
+
+// -----------------------------------------------------------------------------
+// Layout
+// -----------------------------------------------------------------------------
+
+// Usage:
+// @include flex-layout($align: center, $justify: space-between, $column-gap: map.get(vars.$padding, "md"));
+@mixin flex-layout(
+    $display: flex,
+    $dir: null,
+    $align: null,
+    $justify: null,
+    $wrap: null,
+    $gap: null,
+    $column-gap: null,
+    $row-gap: null,
+    $flex: null
+) {
+    display: $display;
+    flex-direction: $dir;
+    align-items: $align;
+    justify-content: $justify;
+    flex-wrap: $wrap;
+    gap: $gap;
+    column-gap: $column-gap;
+    row-gap: $row-gap;
+    flex: $flex;
+}
+
+// Usage:
+// @include grid-layout($columns: repeat(3, 1fr), $gap: map.get(vars.$padding, "md"));
+@mixin grid-layout(
+    $display: grid,
+    $columns: null,
+    $rows: null,
+    $gap: null,
+    $column-gap: null,
+    $row-gap: null,
+    $place-items: null,
+    $align: null,
+    $justify: null,
+    $grid-column: null
+) {
+    display: $display;
+    grid-template-columns: $columns;
+    grid-template-rows: $rows;
+    gap: $gap;
+    column-gap: $column-gap;
+    row-gap: $row-gap;
+    place-items: $place-items;
+    align-items: $align;
+    justify-items: $justify;
+    grid-column: $grid-column;
+}
+
+// -----------------------------------------------------------------------------
+// Positioning
+// -----------------------------------------------------------------------------
+
+// Usage:
+// @include absolute-cover;
+@mixin absolute-cover($inset: 0) {
+    position: absolute;
+    inset: $inset;
+}
+
+// Usage:
+// @include absolute($position: sticky, $top: 0);
+// @include absolute($position: absolute, $inset: 0);
+@mixin absolute($position: null, $inset: null, $top: null, $right: null, $bottom: null, $left: null, $z: null) {
+    position: $position;
+    inset: $inset;
+    top: $top;
+    right: $right;
+    bottom: $bottom;
+    left: $left;
+    z-index: $z;
+}
+
+// -----------------------------------------------------------------------------
+// Lists
+// -----------------------------------------------------------------------------
+
+// Usage:
+// @include list-style; // resets list-style, margin, and padding
+// @include list-style($type: square, $reset-spacing: false);
+@mixin list-style($type: none, $reset-spacing: true) {
+    list-style-type: $type;
+
+    @if $reset-spacing {
+        margin: 0;
+        padding: 0;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Breakpoints
+// -----------------------------------------------------------------------------
+
+// Usage:
+// @include breakpoint("md") { ... }        // >= md
+// @include breakpoint("md", max) { ... }   // < md (avoids 1px overlap with min)
+@mixin breakpoint($name, $direction: min) {
+    $value: fn.breakpoint-value($name);
+
+    @if $direction == min {
+        @media (min-width: #{$value}) {
+            @content;
+        }
+    } @else if $direction == max {
+        @media (max-width: calc(#{$value} - 0.02px)) {
+            @content;
+        }
+    } @else {
+        @error "Invalid breakpoint direction `#{$direction}`. Use `min` or `max`.";
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Typography
+// -----------------------------------------------------------------------------
+
+// Usage:
+// @include fluid-type(1rem, 2rem);
+// @include fluid-type(1rem, 2vw, 2rem);
+@mixin fluid-type($min, $preferred, $max: null, $min-vw: 20rem, $max-vw: 75rem) {
+    @if $max == null {
+        $max: $preferred;
+        $preferred: null;
+    }
+
+    @if $preferred == null {
+        @if math.unit($min) != math.unit($max) {
+            @error "fluid-type() requires $min (#{$min}) and $max (#{$max}) to use the same unit.";
+        }
+
+        $range: $max - $min;
+        $slope: math.div($range, $max-vw - $min-vw) * 100;
+        $intercept: $min - $slope * math.div($min-vw, 100);
+
+        font-size: clamp(#{$min}, calc(#{$intercept} + #{$slope}vw), #{$max});
+    } @else {
+        font-size: clamp(#{$min}, #{$preferred}, #{$max});
+    }
+}
+
+// Usage:
+// @include type-scale("base");
+// @include type-scale("2xl", $min-vw: 25rem, $max-vw: 80rem);
+@mixin type-scale($step, $min-vw: 20rem, $max-vw: 75rem) {
+    $sizes: map.get(vars.$type-scale, $step);
+
+    @if $sizes == null {
+        @error "Unknown type scale step `#{$step}`. Available: #{map.keys(vars.$type-scale)}.";
+    }
+
+    @include fluid-type(list.nth($sizes, 1), list.nth($sizes, 2), $min-vw: $min-vw, $max-vw: $max-vw);
+}
+
+// Usage:
+// @include u.halftone-fade($color: vars.$ink);
+@mixin halftone-fade(
+    $color: vars.$ink,
+    $sizes: (
+        3.4px,
+        3px,
+        2.6px,
+        2.2px,
+        1.8px,
+        1.45px,
+        1.1px,
+        0.8px,
+    ),
+    $tile-w: 10px,
+    $row-h: 7px,
+    $feather: 0.4px
+) {
+    $layers: ();
+
+    @for $i from 1 through list.length($sizes) {
+        $idx: $i - 1;
+        $r: list.nth($sizes, $i);
+        $x: if(sass($idx % 2 == 0): 0px; else: math.div($tile-w, 2));
+        $y: $idx * $row-h;
+
+        $layer: radial-gradient(circle, $color $r, transparent ($r + $feather))
+            #{$x}
+            calc(100% - #{$y}) /
+            #{$tile-w}
+            #{$row-h}
+            repeat-x;
+
+        $layers: list.append($layers, $layer, $separator: comma);
+    }
+
+    height: list.length($sizes) * $row-h;
+    background: $layers;
+}

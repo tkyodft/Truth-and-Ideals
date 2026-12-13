@@ -1,0 +1,78 @@
+@use "../abstracts/variables" as v;
+@use "../utilities" as u;
+// -----------------------------------------------------------------------------
+// Header
+// -----------------------------------------------------------------------------
+
+.header {
+    @include u.absolute($position: relative);
+    margin-block-start: 4rem;
+
+    @include u.breakpoint("md") {
+        margin-block-start: 0;
+    }
+
+    &__img {
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 80%, transparent 100%);
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1800 / 500;
+        min-height: 15rem;
+        object-fit: cover;
+        object-position: 28% 50%;
+    }
+
+    &__text {
+        margin-block-start: -2.5rem;
+        padding-inline: u.space("md");
+        text-align: center;
+
+        @include u.breakpoint("lg") {
+            @include u.absolute($position: absolute, $top: 50%, $right: 5%);
+            width: min(44%, 34rem);
+            margin-top: 0;
+            padding-inline: 0;
+            transform: translateY(-50%);
+            text-align: right;
+        }
+
+        @include u.breakpoint("xl") {
+            @include u.absolute($position: absolute, $top: 50%, $right: 15%);
+        }
+    }
+
+    &__title {
+        font-family: v.$heading-font;
+        font-weight: 800;
+        @include u.fluid-type(2.2rem, 3.5rem);
+        line-height: u.leading("tight");
+        letter-spacing: u.tracking("tightest");
+        color: v.$ink;
+        text-wrap: balance;
+        transform: rotate(-1deg);
+
+        @include u.breakpoint("md") {
+            @include u.fluid-type(2.1rem, 4.25rem);
+        }
+
+        @include u.breakpoint("xl") {
+            @include u.fluid-type(2.4rem, 5.5rem);
+        }
+    }
+
+    &__tagline {
+        display: inline-block;
+        margin-block-start: u.space("sm");
+        padding: u.space("xs") u.space("sm");
+        border-radius: 999px;
+        background: v.$teal;
+        color: v.$sheet;
+        @include u.type-scale("sm");
+        transform: rotate(-1deg);
+
+        @include u.breakpoint("md") {
+            padding: u.space("sm") u.space("md");
+            @include u.type-scale("base");
+        }
+    }
+}

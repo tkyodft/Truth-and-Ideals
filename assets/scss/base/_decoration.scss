@@ -1,0 +1,79 @@
+@use "sass:color";
+@use "../abstracts/variables" as v;
+@use "../utilities" as u;
+// -----------------------------------------------------------------------------
+// Decorative / typographic defaults
+// -----------------------------------------------------------------------------
+b,
+strong {
+    font-weight: 700;
+}
+
+i,
+em {
+    color: v.$teal-deep;
+}
+
+u {
+    text-decoration: underline wavy v.$leaf;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+}
+
+// -----------------------------------------------------------------------------
+// Heading styles
+// -----------------------------------------------------------------------------
+%heading {
+    font-family: v.$heading-font;
+    color: v.$ink;
+    line-height: u.leading("heading");
+    text-wrap: balance;
+}
+
+h1 {
+    @extend %heading;
+    font-weight: 800;
+    letter-spacing: u.tracking("tightest");
+    max-width: 20ch;
+    @include u.fluid-type(2rem, 3.1rem);
+
+    span {
+        background: linear-gradient(
+            transparent 58%,
+            color.change(v.$leaf, $alpha: 0.4) 58%,
+            color.change(v.$leaf, $alpha: 0.4) 90%,
+            transparent 90%
+        );
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+        padding-inline: 0.1em;
+    }
+}
+
+h2 {
+    @extend %heading;
+    font-weight: 700;
+    color: v.$teal-deep;
+    letter-spacing: u.tracking("normal");
+    margin-block-start: u.space("sm");
+    @include u.fluid-type(1.5rem, 1.95rem);
+}
+
+h3 {
+    @extend %heading;
+    font-weight: 700;
+    color: v.$ink;
+    @include u.fluid-type(1.2rem, 1.45rem);
+    margin-block-start: u.space("md");
+
+    &::before {
+        content: "";
+        display: inline-block;
+        width: 0.8em;
+        height: 0.8em;
+        margin-inline-end: 0.45em;
+        vertical-align: -0.04em;
+        border-radius: 50%;
+        background: radial-gradient(circle, v.$leaf 1.5px, transparent 1.9px) 0 0 / 5px 5px;
+    }
+}

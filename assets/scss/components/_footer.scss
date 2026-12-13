@@ -1,0 +1,54 @@
+@use "sass:list";
+@use "sass:color";
+@use "../abstracts/variables" as v;
+@use "../utilities" as u;
+// -----------------------------------------------------------------------------
+// Footer
+// -----------------------------------------------------------------------------
+.footer {
+    @include u.absolute($position: relative);
+    background: v.$ink;
+    color: v.$sheet;
+
+    &::before {
+        content: "";
+        @include u.absolute($position: absolute, $left: 0, $right: 0, $bottom: 100%);
+        @include u.halftone-fade($color: v.$ink);
+    }
+
+    &__inner {
+        @include u.grid-layout($display: grid, $columns: minmax(0, 1fr), $gap: u.space("md"));
+        padding: u.space("lg");
+        margin-inline: auto;
+        max-width: v.$container-max-width;
+
+        @include u.breakpoint("md") {
+            @include u.grid-layout($columns: minmax(0, 1.4fr) minmax(0, 1fr));
+        }
+
+        h2 {
+            margin-block-end: u.space("md");
+            font-family: v.$heading-font;
+            font-weight: 800;
+            @include u.fluid-type(1.2rem, 1.45rem);
+            color: v.$sheet;
+        }
+
+        .credits li + li {
+            margin-block-start: u.space("sm");
+        }
+    }
+
+    a {
+        color: v.$leaf-light;
+        text-decoration-color: color.change(v.$leaf-light, $alpha: 0.5);
+
+        &:hover {
+            color: v.$field;
+        }
+    }
+
+    p + p {
+        margin-block-start: u.space("md");
+    }
+}

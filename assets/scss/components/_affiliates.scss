@@ -1,0 +1,141 @@
+@use "sass:list";
+@use "sass:color";
+@use "../abstracts/variables" as v;
+@use "../utilities" as u;
+
+// Helper mixin to build a stamp's dotted background and ink color
+@mixin _stamp-theme($bg, $text, $dot-color: #fff) {
+    background:
+        radial-gradient(circle, color.change($dot-color, $alpha: 0.16) 1.3px, transparent 1.6px) 0 0 / 7px 7px
+            content-box,
+        linear-gradient($bg 0 0) content-box,
+        #fffdf8;
+    color: $text;
+
+    &:hover,
+    &:focus-visible {
+        color: $text;
+    }
+}
+
+// 4-stamp cycle: (bg-color, text-color, rotation-angle)
+$stamp-variants: (
+    1: (
+        v.$teal,
+        v.$sheet,
+        -1.5deg,
+    ),
+    2: (
+        v.$leaf,
+        v.$ink,
+        1deg,
+    ),
+    3: (
+        v.$blush,
+        v.$ink,
+        -0.5deg,
+    ),
+    4: (
+        v.$teal-deep,
+        v.$sheet,
+        1.8deg,
+    ),
+);
+
+// -----------------------------------------------------------------------------
+// Affiliates
+// -----------------------------------------------------------------------------
+.affiliates {
+    @include u.list-style;
+    @include u.grid-layout(
+        $columns: repeat(auto-fill, minmax(6.125rem, 1fr)),
+        $row-gap: u.space("md"),
+        $column-gap: u.space("sm")
+    );
+    margin-block-start: u.space("lg");
+
+    @include u.breakpoint("lg") {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    li {
+        filter: drop-shadow(0 2px 2px color.change(v.$ink-soft, $alpha: 0.2));
+
+        &:has(.stamp:focus-visible) {
+            filter: drop-shadow(0 0 0 v.$teal) drop-shadow(0 0 3px v.$teal);
+        }
+
+        // Apply the 4 repeating stamp colors and tilt angles
+        @each $index, $config in $stamp-variants {
+            $bg: list.nth($config, 1);
+            $text: list.nth($config, 2);
+            $tilt: list.nth($config, 3);
+
+            // Tilt applies to all stamps (including .stamp-apply) — specificity (0, 3, 1)
+            &:nth-child(4n + #{$index}) .stamp {
+                transform: rotate($tilt);
+            }
+
+            // Dotted color theme skips .stamp-apply
+            &:nth-child(4n + #{$index}) .stamp:not(.stamp-apply) {
+                @include _stamp-theme($bg, $text);
+            }
+        }
+
+        // Matches :nth-child(4n + x) .stamp specificity (0, 3, 1) so hover/focus lift works
+        .stamp:hover,
+        .stamp:focus-visible {
+            transform: rotate(0deg) translateY(-4px) scale(1.03);
+        }
+    }
+
+    .stamp {
+        @include u.grid-layout($place-items: center);
+        @include _stamp-theme(v.$teal, v.$sheet);
+        @include u.type-scale("xs");
+        min-height: 2.5625rem;
+        padding: 5px;
+        -webkit-mask:
+            linear-gradient(v.$black 0 0) content-box,
+            radial-gradient(circle, transparent 2.2px, v.$black 2.6px) -4px -4px / 8px 8px round;
+        mask:
+            linear-gradient(v.$black 0 0) content-box,
+            radial-gradient(circle, transparent 2.2px, v.$black 2.6px) -4px -4px / 8px 8px round;
+        font-weight: 800;
+        line-height: u.leading("tight");
+        text-align: center;
+        text-decoration: none;
+        transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+        &:focus-visible {
+            outline: none;
+        }
+
+        img {
+            display: block;
+            width: 88px;
+            height: 31px;
+            object-fit: cover;
+            image-rendering: pixelated;
+        }
+
+        &.stamp-apply {
+            background:
+                repeating-linear-gradient(
+                        -45deg,
+                        transparent 0 10px,
+                        color.change(v.$teal-deep, $alpha: 0.07) 10px 20px
+                    )
+                    content-box,
+                linear-gradient(v.$field 0 0) content-box,
+                #fffdf8;
+            color: v.$teal-deep;
+            font-weight: 700;
+
+            &:hover,
+            &:focus-visible {
+                color: v.$teal-deep;
+            }
+        }
+    }
+}

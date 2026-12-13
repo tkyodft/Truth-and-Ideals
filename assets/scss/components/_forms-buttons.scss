@@ -1,0 +1,165 @@
+@use "sass:color";
+@use "sass:math";
+@use "../abstracts/variables" as v;
+@use "../utilities" as u;
+
+// -----------------------------------------------------------------------------
+// Forms
+// -----------------------------------------------------------------------------
+form {
+    @include u.grid-layout($display: grid, $columns: minmax(0, 1fr), $gap: u.space("lg"));
+    margin-block-start: u.space("xl");
+
+    @include u.breakpoint("md") {
+        @include u.grid-layout($columns: repeat(2, minmax(0, 1fr)));
+    }
+
+    .field {
+        @include u.grid-layout($display: grid, $gap: 0.4rem);
+
+        &--wide {
+            grid-column: 1/-1; // not done with @include since sass thinks / is division inside it
+        }
+
+        label {
+            @include u.fluid-type(1rem, 1.0625rem);
+            font-weight: 700;
+        }
+
+        &__hint {
+            font-weight: 400;
+            color: v.$ink-soft;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: u.space("sm") u.space("md");
+            background: v.$field;
+            border: 2px solid transparent;
+            border-radius: u.space("md");
+            transition:
+                border-color 0.15s,
+                background-color 0.15s;
+
+            &:hover {
+                border-color: color.change(v.$teal-deep, $alpha: 0.25);
+            }
+
+            &:focus {
+                outline: none;
+                background-color: #fff;
+                border-color: v.$teal;
+            }
+        }
+
+        input:user-invalid,
+        textarea:user-invalid {
+            border-color: v.$blush;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 9rem;
+        }
+
+        &::placeholder {
+            color: color.change(v.$ink, $alpha: 0.4);
+        }
+
+        select {
+            appearance: none;
+            padding-inline-start: u.space("xl");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231d7a73' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right u.space("md") center;
+        }
+    }
+
+    .form__actions {
+        @include u.flex-layout($display: flex, $justify: flex-end);
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Buttons
+// -----------------------------------------------------------------------------
+%button {
+    @include u.flex-layout($display: inline-flex, $align: center, $justify: center, $gap: 0.55rem);
+    padding: u.space("md") u.space("lg");
+    font-family: v.$heading-font;
+    border: 0;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 999px;
+    transition:
+        background-color 0.2s cubic-bezier(0.2, 0.7, 0.2, 1),
+        transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    &:hover {
+        transform: rotate(-2deg);
+    }
+}
+
+.btn {
+    width: 100%;
+
+    @include u.breakpoint("md") {
+        width: auto;
+    }
+
+    &.btn-primary {
+        @extend %button;
+        background: v.$teal;
+        color: v.$sheet;
+
+        &:hover {
+            background: v.$teal-deep;
+        }
+    }
+
+    &.btn-secondary {
+        @extend %button;
+        background: v.$sheet;
+        color: v.$teal-deep;
+        box-shadow: inset 0 0 0 2px v.$teal;
+
+        &:hover {
+            background: color.change(v.$leaf, $alpha: 0.2);
+            color: v.$teal-deep;
+            box-shadow: inset 0 0 0 2px v.$teal-deep;
+        }
+    }
+
+    &.btn-ghost {
+        @extend %button;
+        padding: u.space("xs") u.space("sm");
+        border-radius: 0;
+        color: v.$teal-deep;
+        line-height: u.leading("normal");
+        background:
+            linear-gradient(
+                    transparent 44%,
+                    color.change(v.$leaf, $alpha: 0.4) 44%,
+                    color.change(v.$leaf, $alpha: 0.4) 74%,
+                    transparent 74%
+                )
+                no-repeat 0 0 / 0% 100%,
+            radial-gradient(circle, v.$leaf 1.6px, transparent 2px) space no-repeat left 0 bottom 0.05rem / 6px 6px;
+        color: v.$teal-deep;
+
+        &:hover {
+            background:
+                linear-gradient(
+                        transparent 44%,
+                        color.change(v.$leaf, $alpha: 0.4) 44%,
+                        color.change(v.$leaf, $alpha: 0.4) 74%,
+                        transparent 74%
+                    )
+                    no-repeat 0 0 / 100% 100%,
+                radial-gradient(circle, v.$leaf 1.6px, transparent 2px) space no-repeat left 0 bottom 0.05rem / 6px 6px;
+        }
+    }
+}

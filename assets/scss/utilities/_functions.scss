@@ -1,0 +1,75 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+@use "sass:meta";
+@use "../abstracts/variables" as vars;
+
+@function _map-fetch($map, $key, $label) {
+    @if map.has-key($map, $key) {
+        @return map.get($map, $key);
+    }
+
+    @error "Unknown #{$label} `#{$key}`. Available values are: #{map.keys($map)}.";
+}
+
+// Usage: fn.breakpoint-value("md") -> 48rem
+@function breakpoint-value($name) {
+    @return _map-fetch(vars.$breakpoints, $name, "breakpoint");
+}
+
+// Usage:
+// padding: fn.space("md");
+// padding: fn.space("xs", "sm"); -> 0.25rem 0.5rem
+@function space($keys...) {
+    $result: ();
+
+    @each $key in $keys {
+        $result: list.append($result, _map-fetch(vars.$padding, $key, "spacing token"), space);
+    }
+
+    @if list.length($result) == 1 {
+        @return list.nth($result, 1);
+    }
+
+    @return $result;
+}
+
+// Usage: letter-spacing: fn.tracking("wide");
+@function tracking($key) {
+    @return _map-fetch(vars.$tracking, $key, "tracking token");
+}
+
+// Usage: line-height: fn.leading("heading");
+@function leading($key) {
+    @return _map-fetch(vars.$leading, $key, "leading token");
+}
+
+// Usage:
+// margin: fn.fluid-space("md", "xl") auto fn.fluid-space(4rem, 7rem);
+// margin: fn.fluid-space("md", 3vw, "xl") auto fn.fluid-space(4rem, 10vw, 7rem);
+@function fluid-space($min, $preferred, $max: null, $min-vw: 20rem, $max-vw: 75rem) {
+    $min-val: if(sass(meta.type-of($min) == "string"): space($min); else: $min);
+    $target: if(sass($max == null): $preferred; else: $max);
+    $max-val: if(sass(meta.type-of($target) == "string"): space($target); else: $target);
+
+    @if $max == null {
+        @if math.unit($min-val) != math.unit($max-val) {
+            @error "fluid-space() requires $min (#{$min-val}) and $max (#{$max-val}) to use the same unit.";
+        }
+
+        $range: $max-val - $min-val;
+        $slope: math.div($range, $max-vw - $min-vw) * 100;
+        $intercept: $min-val - $slope * math.div($min-vw, 100);
+
+        @return clamp(#{$min-val}, calc(#{$intercept} + #{$slope}vw), #{$max-val});
+    }
+
+    @return clamp(#{$min-val}, #{$preferred}, #{$max-val});
+}
+
+// Usage:
+// z-index: u.z("z-neg1"); -> -1
+// z-index: u.z("z-2");    -> 2
+@function z($key) {
+    @return _map-fetch(vars.$z-index, $key, "z-index token");
+}

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#e6e3d9" />
+        <title>Truth and Ideals</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;1,6..12,400&display=swap"
+        />
+        <link rel="preload" as="image" href="./assets/images/header-largest.webp" />
+        <link rel="stylesheet" href="./assets/css/main.min.css" />
+        <script src="./assets/js/main.js" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#content">Skip to content</a>
+
+        <nav class="nav" aria-label="Main">
+            <div class="nav__inner">
+                <a class="nav__brand" href="#">
+                    <span class="nav__name"> Truth and Ideals </span>
+                </a>
+                <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+                    <span class="nav__toggle-bars" aria-hidden="true"></span>
+                    <span class="visually-hidden">Menu</span>
+                </button>
+                <div class="nav__menu" id="nav-menu">
+                    <ul class="nav__list">
+                        <li><a href="#" aria-current="page">Home</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Exits</a></li>
+                        <li class="nav__dropdown">
+                            <button
+                                type="button"
+                                class="nav__dropdown-toggle"
+                                aria-expanded="false"
+                                aria-controls="nav-more"
+                            >
+                                Downloads
+                                <svg class="nav__caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true">
+                                    <path
+                                        d="M1 1l4 4 4-4"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+                                </svg>
+                            </button>
+                            <ul class="nav__submenu" id="nav-more">
+                                <li><a href="#">Action</a></li>
+                                <li><a href="#">Another action</a></li>
+                                <li><a href="#">Something else here</a></li>
+                                <li class="nav__divider" role="separator"></li>
+                                <li><a href="#">Separated link</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <header class="header">
+            <picture>
+                <source media="(max-width: 640px)" srcset="assets/images/header-xs.webp" />
+                <source media="(max-width: 1024px)" srcset="assets/images/header-md.webp" />
+                <source media="(max-width: 1280px)" srcset="assets/images/header-lg.webp" />
+                <img
+                    src="assets/images/header-largest.webp"
+                    alt
+                    role="presentation"
+                    width="1800"
+                    height="500"
+                    loading="eager"
+                    fetchpriority="high"
+                    class="header__img"
+                />
+            </picture>
+            <div class="header__text">
+                <p class="header__title">Truth and Ideals</p>
+                <p class="header__tagline">"To make the world better, you must accept different ideas."</p>
+            </div>
+        </header>
+        <div class="layout">
+            <main id="content" class="main">
+                <article class="post">
+                    <header class="post__head">
+                        <h1 class="post__title"><span>Lorem ipsum dolor sit amet</span></h1>
+                        <time class="post__date" datetime="2026-12-11">December 11, 2026</time>
+                    </header>
+
+                    <div class="prose">
+                        <p class="lead">
+                            <strong>Lorem ipsum</strong> <a href="#">dolor sit</a> amet, consectetur
+                            <em>adipiscing</em> elit. Phasellus <u>scelerisque</u> eros sollicitudin, dignissim ipsum
+                            at, elementum velit. Cras efficitur sed dolor non facilisis.
+                        </p>
+
+                        <p>
+                            Fusce non eros aliquam, vulputate leo tincidunt, semper elit. Cras vel vulputate ligula.
+                            Pellentesque tempor vitae ligula ac elementum. Cras sollicitudin, quam at hendrerit
+                            vulputate, elit nisi accumsan ligula, et pulvinar sem urna ut turpis. Duis mollis porttitor
+                            efficitur.
+                        </p>
+
+                        <blockquote>
+                            <p>
+                                Morbi malesuada, eros sit amet luctus condimentum, turpis risus tempus tortor, id
+                                feugiat neque dolor ac tortor.
+                            </p>
+                        </blockquote>
+
+                        <h2>Lorem ipsum dolor</h2>
+
+                        <p>
+                            Nunc lacus justo, lobortis ut sodales sit amet, facilisis eu ante. Integer eleifend dolor
+                            sed ullamcorper posuere. Etiam nec lobortis massa. Quisque pulvinar urna lorem, sed
+                            consectetur massa ultricies ut.
+                        </p>
+
+                        <ul>
+                            <li>Interdum et malesuada fames ac ante ipsum</li>
+                            <li>Etiam eu dolor eros, nunc maximus fermentum</li>
+                            <li>In hac habitasse platea dictumst</li>
+                        </ul>
+
+                        <p>
+                            Proin dapibus nec odio vel convallis. Sed suscipit erat id metus tempor, vitae venenatis
+                            arcu cursus. Sed fringilla tellus vel mauris venenatis sagittis. Vivamus faucibus ligula a
+                            massa viverra lobortis.
+                        </p>
+                    </div>
+
+                    <form class="form" method="post" action="">
+                        <div class="field">
+                            <label for="name">Name</label>
+                            <input id="name" name="name" type="text" autocomplete="name" required />
+                        </div>
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <input
+                                id="email"
+                                name="email"
+                                type="email"
+                                autocomplete="email"
+                                placeholder="you@domain.com"
+                                required
+                            />
+                        </div>
+                        <div class="field">
+                            <label for="website">Website <span class="field__hint">(optional)</span></label>
+                            <input id="website" name="website" type="url" autocomplete="url" placeholder="https://" />
+                        </div>
+                        <div class="field">
+                            <label for="subject">Subject</label>
+                            <select id="subject" name="subject">
+                                <option>Affiliation</option>
+                                <option>Link Exchange</option>
+                                <option>Question</option>
+                                <option>Suggestion</option>
+                                <option>Site Error</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="field field--wide">
+                            <label for="comments">Message</label>
+                            <textarea id="comments" name="comments" rows="6" required></textarea>
+                        </div>
+                        <div class="field--wide form__actions">
+                            <button type="submit" class="btn btn-primary">Send message</button>
+                        </div>
+                        <div class="field--wide form__actions">
+                            <button type="submit" class="btn btn-secondary">Send message</button>
+                        </div>
+                        <div class="field--wide form__actions">
+                            <button type="submit" class="btn btn-ghost">Send message</button>
+                        </div>
+                    </form>
+                </article>
+            </main>
+            <aside class="sidebar">
+                <section class="content">
+                    <header class="content__head">
+                        <h3 class="content__title"><span>Lorem ipsum dolor sit amet</span></h3>
+                    </header>
+                    <ul class="affiliates">
+                        <li>
+                            <a class="stamp" href="#"> Affiliate </a>
+                        </li>
+                        <li>
+                            <a class="stamp" href="#"> Affiliate </a>
+                        </li>
+                        <li>
+                            <a class="stamp" href="#"> Affiliate </a>
+                        </li>
+                        <li>
+                            <a class="stamp" href="#"> Affiliate </a>
+                        </li>
+                        <li>
+                            <a class="stamp" href="#"> Affiliate </a>
+                        </li>
+                        <li>
+                            <a class="stamp stamp-apply" href="#"> Apply? </a>
+                        </li>
+                    </ul>
+                </section>
+            </aside>
+        </div>
+        <footer class="footer">
+            <div class="footer__inner">
+                <div class="footer__column">
+                    <h2 class="footer__heading">Footer Heading</h2>
+                    <p>
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc sollicitudin sem ut ultricies
+                        consequat. Phasellus faucibus <a href="#">gravida suscipit</a>.
+                    </p>
+                    <p>&copy; DATE</p>
+                </div>
+                <div class="footer__column">
+                    <h2 class="footer__heading">Credits</h2>
+                    <ul class="credits">
+                        <li>
+                            <a href="https://heart-statiion.net/" target="_blank" rel="noopener"
+                                >Premade by Heart Station</a
+                            >
+                        </li>
+                        <li><a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a></li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

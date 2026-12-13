@@ -1,0 +1,73 @@
+@use "sass:color";
+@use "sass:map";
+@use "../abstracts/variables" as v;
+@use "../utilities" as u;
+// -----------------------------------------------------------------------------
+// Skip link
+// -----------------------------------------------------------------------------
+.skip-link {
+    @include u.absolute($position: absolute, $top: -100%, $left: u.space("md"));
+    z-index: 1000;
+    background: v.$sheet;
+    border-radius: 9999px;
+
+    &:focus {
+        transform: none;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Focus styles
+// -----------------------------------------------------------------------------
+:focus-visible {
+    outline: 3px solid color.change(v.$teal, $alpha: 0.55);
+    outline-offset: 2px;
+    border-radius: 0.4rem;
+}
+
+// -----------------------------------------------------------------------------
+// Visually hidden
+// -----------------------------------------------------------------------------
+.visually-hidden {
+    @include u.absolute($position: absolute);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+// -----------------------------------------------------------------------------
+// Body
+// -----------------------------------------------------------------------------
+body {
+    background: v.$paper;
+    background-image:
+        radial-gradient(min(60rem, 140vw) 42rem at 6% 40%, color.change(v.$leaf, $alpha: 0.02), transparent 70%),
+        radial-gradient(min(56rem, 130vw) 46rem at 98% 60%, color.change(v.$teal, $alpha: 0.04), transparent 70%),
+        radial-gradient(min(44rem, 110vw) 34rem at 25% 86%, color.change(v.$blush, $alpha: 0.06), transparent 70%),
+        linear-gradient(to bottom, v.$paper 0 36rem, #dfe5d8 65%, #d5e2dc);
+    font-family: v.$body-font;
+    @include u.type-scale("base");
+    line-height: u.leading("normal");
+    color: v.$ink;
+    -webkit-font-smoothing: antialiased;
+}
+
+// -----------------------------------------------------------------------------
+// Link styles
+// -----------------------------------------------------------------------------
+a {
+    color: v.$teal;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: color.change(v.$leaf, $alpha: 0.7);
+    transition:
+        color 0.3s ease,
+        text-decoration-color 0.3s ease;
+
+    &:hover {
+        color: v.$teal-deep;
+        text-decoration-color: v.$teal;
+    }
+}

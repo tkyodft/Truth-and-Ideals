@@ -1,0 +1,135 @@
+@use "../abstracts/variables" as v;
+@use "../utilities" as u;
+
+// -----------------------------------------------------------------------------
+// Box sizing
+// -----------------------------------------------------------------------------
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+// -----------------------------------------------------------------------------
+// Remove browser default margin and padding (0 specificity)
+// -----------------------------------------------------------------------------
+:where(*:not(dialog)) {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scrollbar-gutter: stable;
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
+// -----------------------------------------------------------------------------
+// Base body & sticky footer layout
+// -----------------------------------------------------------------------------
+body {
+    @include u.flex-layout($dir: column);
+    isolation: isolate;
+    min-block-size: 100svh;
+    line-height: u.leading("normal");
+    -webkit-font-smoothing: antialiased;
+}
+
+// -----------------------------------------------------------------------------
+// Media defaults
+// -----------------------------------------------------------------------------
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+img,
+picture,
+video,
+canvas {
+    height: auto;
+}
+
+// -----------------------------------------------------------------------------
+// Form controls & tables
+// -----------------------------------------------------------------------------
+input,
+button,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+textarea:not([rows]) {
+    min-block-size: 8em;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+// -----------------------------------------------------------------------------
+// Typography wrapping
+// -----------------------------------------------------------------------------
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+figcaption {
+    overflow-wrap: break-word;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-wrap: balance;
+}
+
+// -----------------------------------------------------------------------------
+// Lists & focus states
+// -----------------------------------------------------------------------------
+:where(ul[class], ol[class]) {
+    @include u.list-style;
+}
+
+:focus-visible {
+    outline: 2px solid v.$teal;
+    outline-offset: 2px;
+}
+
+// -----------------------------------------------------------------------------
+// Motion preferences
+// -----------------------------------------------------------------------------
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+        interpolate-size: allow-keywords;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
