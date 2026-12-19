@@ -1,0 +1,6 @@
+# .prettierignore
+node_modules/
+**/*.min.css
+**/*.min.js
+assets/css/main.css
+assets/css/main.css.map
