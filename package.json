@@ -1,6 +1,7 @@
 {
     "scripts": {
         "sass": "sass assets/scss:assets/css --watch",
+        "postcss:watch": "postcss assets/css/main.css -o assets/css/main.min.css --watch",
         "postcss": "postcss assets/css/main.css -o assets/css/main.min.css",
         "build": "sass assets/scss:assets/css --no-source-map && postcss assets/css/main.css -o assets/css/main.min.css",
         "format": "prettier --write \"**/*.{html,scss,css,js}\""
